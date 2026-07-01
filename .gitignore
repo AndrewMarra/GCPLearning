@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------
+# .gitignore  —  files git should NEVER track.
+#
+# WHY THIS FILE MATTERS (especially for cloud projects):
+# The single most common way developers leak secrets is committing a cloud
+# credential file to git by accident. Once it's in git history it's very hard
+# to fully remove. So the MOST important lines here are the credential rules
+# near the bottom — read those even if you skim the rest.
+# ---------------------------------------------------------------------------
+
+# --- Node.js dependencies -------------------------------------------------
+# node_modules is huge and fully reproducible from package.json + the lockfile,
+# so we never commit it. Anyone can regenerate it with `npm install`.
+node_modules/
+
+# --- Build output ---------------------------------------------------------
+# TypeScript compiles .ts source into plain .js in a `dist/` folder. That
+# output is generated, so we ignore it and only track the source.
+dist/
+build/
+*.tsbuildinfo
+
+# --- Logs & runtime junk --------------------------------------------------
+*.log
+npm-debug.log*
+.DS_Store
+
+# --- Environment / config -------------------------------------------------
+# .env holds local configuration and secrets (ports, project ids, API keys).
+# We commit a .env.example (safe placeholders) but NEVER the real .env.
+.env
+.env.local
+.env.*.local
+
+# --- Firebase / Firestore emulator artifacts ------------------------------
+# The emulator can dump local data and debug logs; those are throwaway.
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# --- GCP CREDENTIALS  (the important part) --------------------------------
+# A "service account key" is a JSON file that authenticates as your cloud
+# identity. If leaked, someone could run up charges or read your data.
+# These patterns make it nearly impossible to commit one by accident.
+*service-account*.json
+*serviceaccount*.json
+*-key.json
+gcp-key*.json
+credentials*.json

@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# .gitattributes — tells git how to treat files, regardless of which OS you
+# (or a teammate) are on.
+#
+# WHY: Windows writes newlines as CRLF, Linux/Mac as LF. Our code deploys to
+# Linux (Cloud Functions), so we normalize EVERYTHING to LF. This prevents
+# "the whole file changed" diffs that are really just invisible newline flips.
+# ---------------------------------------------------------------------------
+
+# For every text file: let git auto-detect text vs binary, and store/check out
+# with LF line endings.
+* text=auto eol=lf
