@@ -1,0 +1,11 @@
+{
+  "name": "@gcp-learning/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared domain model (Product, Order types) imported by every microservice.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

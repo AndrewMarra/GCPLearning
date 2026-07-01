@@ -1,0 +1,16 @@
+{
+  // This package's TypeScript config. It INHERITS everything from the root
+  // tsconfig.base.json and only adds the few things that are specific to
+  // building this particular package.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src", // source .ts files live here...
+    "outDir": "dist", // ...and compiled .js is written here
+
+    // Because OTHER packages import this one, we emit type-declaration files
+    // (.d.ts) so their compilers know the shapes of Product, Order, etc.
+    "declaration": true,
+    "declarationMap": true // lets "Go to Definition" jump to the real .ts source
+  },
+  "include": ["src"]
+}

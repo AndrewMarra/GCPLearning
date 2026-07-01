@@ -1,0 +1,43 @@
+{
+  // ==========================================================================
+  // tsconfig.base.json — the SHARED TypeScript compiler settings.
+  //
+  // Every package/service has its own tsconfig.json that "extends" this file,
+  // so we write these rules ONCE and inherit them everywhere. (tsconfig files
+  // are allowed to have comments — regular .json like package.json is not.)
+  //
+  // "The compiler" = `tsc`, which reads your .ts files, type-checks them, and
+  // outputs plain .js that Node can run. TypeScript is only a build-time tool;
+  // Node never sees the .ts, only the compiled .js.
+  // ==========================================================================
+  "compilerOptions": {
+    // --- What JavaScript version to output ---------------------------------
+    // Node 20+ understands modern JS, so we can target a recent version
+    // instead of down-leveling to old ES5. Cleaner, faster output.
+    "target": "ES2022",
+    "lib": ["ES2022"],
+
+    // --- Module system -----------------------------------------------------
+    // "node16" tells TypeScript to resolve and emit modules exactly the way
+    // modern Node.js (v16+) does. Because our packages are CommonJS (there is
+    // no "type":"module" in their package.json), this STILL compiles our
+    // `import` statements down to `require(...)` — the classic, maximally
+    // GCP-compatible Node module system — while avoiding the older
+    // "moduleResolution":"node"/"node10" mode that TypeScript 7 will remove.
+    // (Full ES Modules are the modern alternative; nothing here locks us in.)
+    "module": "node16",
+    "moduleResolution": "node16",
+    "esModuleInterop": true, // smooths `import express from 'express'` default imports
+
+    // --- Type-safety strictness -------------------------------------------
+    // The single most valuable flag. Turns on ALL strict checks: no implicit
+    // `any`, null/undefined must be handled, etc. This is what makes
+    // TypeScript actually catch bugs. Pros always run with strict: true.
+    "strict": true,
+    "forceConsistentCasingInFileNames": true, // 'Order.ts' != 'order.ts' on Linux
+
+    // --- Developer experience ---------------------------------------------
+    "skipLibCheck": true, // don't re-type-check library .d.ts files (much faster)
+    "sourceMap": true     // let debuggers map running .js back to your .ts
+  }
+}
