@@ -11,9 +11,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "emulator": "firebase emulators:start --only firestore"
   },
   "devDependencies": {
+    "firebase-tools": "^15.22.4",
     "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,22 @@
+// firestore.rules — Firestore "Security Rules".
+//
+// WHAT THESE ARE: rules that decide who may read/write which documents. They
+// apply to CLIENT SDK access (e.g. a browser or mobile app talking directly to
+// Firestore). Our backend service uses the SERVER SDK, which runs with admin
+// privileges and BYPASSES these rules entirely — so for now these only matter
+// inside the emulator.
+//
+// WHY ALLOW-ALL HERE: this is a DEV/EMULATOR file, so we allow everything to
+// keep local development friction-free. In a real client-facing app you would
+// write tight rules (e.g. "a user may only read their own orders"). NEVER ship
+// allow-all to production.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true; // DEV ONLY — wide open on purpose
+    }
+  }
+}
