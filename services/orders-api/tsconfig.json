@@ -1,0 +1,11 @@
+{
+  // Inherit all the shared strict settings, then add where this service's code
+  // lives and where its compiled output goes. (No "declaration" here — this is
+  // an application, not a library other packages import types from.)
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

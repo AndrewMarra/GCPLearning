@@ -1,0 +1,22 @@
+{
+  "name": "@gcp-learning/orders-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orders microservice: a REST API backed by Firestore, runnable locally and deployable as a Cloud Function.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "functions-framework --target=ordersApi --port=8081",
+    "start:local": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 functions-framework --target=ordersApi --port=8081"
+  },
+  "dependencies": {
+    "@gcp-learning/shared": "*",
+    "@google-cloud/firestore": "^7.0.0",
+    "@google-cloud/functions-framework": "^3.0.0",
+    "express": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "cross-env": "^10.1.0"
+  }
+}
