@@ -1,39 +1,31 @@
 /**
- * app.ts — the Express application: our routes + middleware.
+ * app.ts — the Express application: middleware, routes, and error handling.
  *
- * We keep the Express app in its OWN file (separate from the Cloud Function
- * wrapper in index.ts). Why? So the app is a plain, testable object we could
- * also `app.listen()` or hand to a test tool, independent of how it's deployed.
+ * app.ts stays small: it wires middleware, MOUNTS each resource's router, and
+ * registers one error handler. The actual per-resource logic lives in
+ * src/routes/*. Think of this file as the table of contents.
  */
-import express from 'express';
+import express, { type ErrorRequestHandler } from 'express';
 import { db } from './firestore';
+import { productsRouter } from './routes/products';
 
 export const app = express();
 
 // --- Middleware -----------------------------------------------------------
-// express.json() reads the request body and, if it's JSON, parses it into
-// req.body for us. Without this, req.body would be undefined on POSTs.
+// Parse JSON request bodies into req.body.
 app.use(express.json());
 
-// --- GET /health ----------------------------------------------------------
-// A "health check" endpoint. It answers a simple question that humans, load
-// balancers, and uptime monitors all ask: "is this service alive?"
-//
-// Ours is a DEEP health check: it also pings Firestore to confirm the service
-// can actually reach its database. (A SHALLOW check would just return "ok"
-// without touching dependencies — cheaper, but tells you less.)
+// --- Routes ---------------------------------------------------------------
+// Mount the products router. Everything it defines lives under /products.
+app.use('/products', productsRouter);
+
+// GET /health — kept inline because it's a cross-cutting concern, not a
+// "resource". A deep check: also pings Firestore to confirm connectivity.
 app.get('/health', async (_req, res) => {
   try {
-    // Trivial, cheap Firestore call just to prove connectivity. It needs no
-    // data to exist — it simply lists top-level collections (empty is fine).
     await db.listCollections();
-    res.json({
-      status: 'ok',
-      firestore: 'reachable',
-      time: new Date().toISOString(),
-    });
+    res.json({ status: 'ok', firestore: 'reachable', time: new Date().toISOString() });
   } catch (err) {
-    // 503 Service Unavailable = "I'm up, but a dependency I need isn't."
     res.status(503).json({
       status: 'error',
       firestore: 'unreachable',
@@ -41,3 +33,13 @@ app.get('/health', async (_req, res) => {
     });
   }
 });
+
+// --- Error handling -------------------------------------------------------
+// Express 5 automatically forwards errors thrown in async handlers here, so our
+// route code stays clean (no try/catch in every handler). An error handler is
+// identified by having FOUR arguments, and must be registered LAST.
+const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+  console.error('[error]', err);
+  res.status(500).json({ error: 'internal server error' });
+};
+app.use(errorHandler);
