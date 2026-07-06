@@ -1,44 +1,48 @@
 /**
- * orderService.ts — the Order SERVICE (the business-logic layer).
+ * orderService.ts — the Order SERVICE (business-logic layer).
  *
- * THIS is why orders get a service layer and products didn't: there's real
- * work here that belongs to neither HTTP nor the database:
- *   • look up each product's CURRENT price (reads the product repository)
+ * Business logic that belongs to neither HTTP nor the database:
+ *   • look up each product's CURRENT price (reads a product source)
  *   • build a denormalized SNAPSHOT of name + price at purchase time
  *   • compute the total on the SERVER (so a client can't fake a price)
- *   • stamp id / status / createdAt and hand it to the order repository
- *
- * The controller (routes/orders.ts) calls this; this calls the repositories.
+ *   • stamp id / status / createdAt and hand it to an order store
  */
 import { randomUUID } from 'node:crypto';
-import type { Order, OrderLineItem, CreateOrderInput } from '@gcp-learning/shared';
-import { ProductRepository, productRepository } from '../repositories/productRepository';
-import { OrderRepository, orderRepository } from '../repositories/orderRepository';
+import type { Product, Order, OrderLineItem, CreateOrderInput } from '@gcp-learning/shared';
+import { productRepository } from '../repositories/productRepository';
+import { orderRepository } from '../repositories/orderRepository';
 
 /**
- * A domain error meaning "the client's order was invalid" (e.g. references a
- * product that doesn't exist). The controller catches this and returns HTTP 400.
- * Anything else that throws is an unexpected 500.
+ * DEPENDENCY INVERSION: instead of depending on the concrete repository CLASSES,
+ * OrderService declares the small INTERFACES it actually needs. Any object with
+ * these methods works — the real Firestore repositories in production, or tiny
+ * FAKES in unit tests. This is what makes the service testable without a DB.
  */
+export interface ProductReader {
+  getById(id: string): Promise<Product | null>;
+}
+export interface OrderStore {
+  save(order: Order): Promise<void>;
+  getById(id: string): Promise<Order | null>;
+  list(): Promise<Order[]>;
+}
+
+/** Domain error: the client's order was invalid (controller maps this to 400). */
 export class OrderValidationError extends Error {}
 
 export class OrderService {
-  // Dependency injection again: the service depends on the two repositories.
-  // Defaults are the singletons; tests can pass fakes for both.
+  // Depends on the interfaces above; defaults are the real repositories.
   constructor(
-    private readonly products: ProductRepository = productRepository,
-    private readonly orders: OrderRepository = orderRepository
+    private readonly products: ProductReader = productRepository,
+    private readonly orders: OrderStore = orderRepository
   ) {}
 
-  /** Create an order from a client's "customer + product ids + quantities". */
   async createOrder(input: CreateOrderInput): Promise<Order> {
-    // 1) Turn each requested {productId, quantity} into a full line item by
-    //    looking up the product and SNAPSHOTTING its name + price right now.
+    // 1) Snapshot each requested product into a line item.
     const lineItems: OrderLineItem[] = [];
     for (const item of input.items) {
       const product = await this.products.getById(item.productId);
       if (!product) {
-        // Client asked for a product that doesn't exist -> their fault -> 400.
         throw new OrderValidationError(`product not found: ${item.productId}`);
       }
       lineItems.push({
@@ -49,29 +53,27 @@ export class OrderService {
       });
     }
 
-    // 2) Compute the total from the snapshots. reduce() walks the array,
-    //    accumulating sum + (unit price * quantity), starting from 0.
+    // 2) Server computes the total from the snapshots.
     const totalCents = lineItems.reduce(
       (sum, li) => sum + li.priceCents * li.quantity,
       0
     );
 
-    // 3) Assemble the full Order entity (server owns id/status/createdAt/total).
+    // 3) Assemble the full Order entity.
     const order: Order = {
       id: randomUUID(),
       customerId: input.customerId,
       items: lineItems,
       totalCents,
-      status: 'pending', // every new order starts here
+      status: 'pending',
       createdAt: new Date().toISOString(),
     };
 
-    // 4) Persist it.
+    // 4) Persist and return.
     await this.orders.save(order);
     return order;
   }
 
-  /** Reads pass straight through to the repository (no logic needed). */
   getById(id: string): Promise<Order | null> {
     return this.orders.getById(id);
   }
