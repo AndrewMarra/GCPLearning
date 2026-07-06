@@ -8,6 +8,7 @@
 import express, { type ErrorRequestHandler } from 'express';
 import { db } from './firestore';
 import { productsRouter } from './routes/products';
+import { ordersRouter } from './routes/orders';
 
 export const app = express();
 
@@ -18,6 +19,7 @@ app.use(express.json());
 // --- Routes ---------------------------------------------------------------
 // Mount the products router. Everything it defines lives under /products.
 app.use('/products', productsRouter);
+app.use('/orders', ordersRouter);
 
 // GET /health — kept inline because it's a cross-cutting concern, not a
 // "resource". A deep check: also pings Firestore to confirm connectivity.
