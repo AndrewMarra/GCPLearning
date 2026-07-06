@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "emulator": "firebase emulators:start --only firestore"
+    "emulator": "firebase emulators:start --only firestore --import=./.emulator-data --export-on-exit=./.emulator-data"
   },
   "devDependencies": {
     "firebase-tools": "^15.22.4",

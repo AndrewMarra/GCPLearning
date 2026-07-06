@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "functions-framework --target=ordersApi --port=8081",
-    "start:local": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 functions-framework --target=ordersApi --port=8081"
+    "start:local": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 functions-framework --target=ordersApi --port=8081",
+    "seed": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 tsx src/seed.ts"
   },
   "dependencies": {
     "@gcp-learning/shared": "*",
@@ -17,6 +18,7 @@
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "cross-env": "^10.1.0"
+    "cross-env": "^10.1.0",
+    "tsx": "^4.23.0"
   }
 }
