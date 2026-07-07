@@ -15,7 +15,8 @@
     "emulator": "firebase emulators:start --only firestore --import=./.emulator-data --export-on-exit=./.emulator-data",
     "start:local": "npm run start:local -w @gcp-learning/orders-api",
     "seed": "npm run seed -w @gcp-learning/orders-api",
-    "test": "npm run test -w @gcp-learning/orders-api"
+    "test": "npm run test -w @gcp-learning/orders-api",
+    "build:deploy": "npm run build:deploy -w @gcp-learning/orders-api"
   },
   "devDependencies": {
     "firebase-tools": "^15.22.4",

@@ -10,7 +10,8 @@
     "start:local": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 functions-framework --target=ordersApi --port=8081",
     "seed": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 tsx src/seed.ts",
     "test": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 vitest run",
-    "test:watch": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 vitest"
+    "test:watch": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 vitest",
+    "build:deploy": "node scripts/build-deploy.mjs"
   },
   "dependencies": {
     "@gcp-learning/shared": "*",

@@ -19,6 +19,7 @@ node_modules/
 dist/
 build/
 *.tsbuildinfo
+.deploy
 
 # --- Logs & runtime junk --------------------------------------------------
 *.log
