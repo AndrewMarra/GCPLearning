@@ -5,7 +5,8 @@
   "description": "A hands-on learning project: Node.js + TypeScript serverless microservices on GCP, using Firestore (NoSQL) for operational data and BigQuery for analytics.",
   "workspaces": [
     "packages/*",
-    "services/*"
+    "services/*",
+    "apps/*"
   ],
   "engines": {
     "node": ">=20"

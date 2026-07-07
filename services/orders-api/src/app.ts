@@ -6,13 +6,18 @@
  * src/routes/*. Think of this file as the table of contents.
  */
 import express, { type ErrorRequestHandler } from 'express';
+import cors from 'cors';
 import { db } from './firestore';
 import { productsRouter } from './routes/products';
 import { ordersRouter } from './routes/orders';
+import { analyticsRouter } from './routes/analytics';
 
 export const app = express();
 
 // --- Middleware -----------------------------------------------------------
+// Allow browser apps (our frontend) to call this API from another origin.
+// Wide-open for the demo; in production you'd restrict this to known origins.
+app.use(cors());
 // Parse JSON request bodies into req.body.
 app.use(express.json());
 
@@ -20,6 +25,7 @@ app.use(express.json());
 // Mount the products router. Everything it defines lives under /products.
 app.use('/products', productsRouter);
 app.use('/orders', ordersRouter);
+app.use('/analytics', analyticsRouter);
 
 // GET /health — kept inline because it's a cross-cutting concern, not a
 // "resource". A deep check: also pings Firestore to confirm connectivity.

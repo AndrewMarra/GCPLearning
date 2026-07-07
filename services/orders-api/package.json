@@ -15,11 +15,14 @@
   },
   "dependencies": {
     "@gcp-learning/shared": "*",
+    "@google-cloud/bigquery": "^7.0.0",
     "@google-cloud/firestore": "^7.0.0",
     "@google-cloud/functions-framework": "^3.0.0",
+    "cors": "^2.8.5",
     "express": "^5.0.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
     "@types/supertest": "^7.2.0",
     "cross-env": "^10.1.0",

@@ -22,11 +22,11 @@ const deployPkg = {
     name: 'orders-api',
     version: pkg.version,
     main: 'index.js',
-    dependencies: {
-        '@google-cloud/firestore': pkg.dependencies['@google-cloud/firestore'],
-        '@google-cloud/functions-framework': pkg.dependencies['@google-cloud/functions-framework'],
-        express: pkg.dependencies.express,
-    }
+    // All real runtime deps EXCEPT the workspace-only @gcp-learning/shared
+    // (type-only, erased at compile). New deps in package.json flow through here.
+    dependencies: Object.fromEntries(
+        Object.entries(pkg.dependencies).filter(([name]) => name !== '@gcp-learning/shared')
+    )
 }
 
 
