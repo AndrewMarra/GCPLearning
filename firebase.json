@@ -2,6 +2,15 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "functions": [
+    {
+      "source": "services/etl-firestore-to-bq",
+      "codebase": "etl",
+      "runtime": "nodejs22",
+      "predeploy": ["npm --prefix services/etl-firestore-to-bq run build"],
+      "ignore": ["node_modules", "src", "tsconfig.json", "*.log"]
+    }
+  ],
   "emulators": {
     "firestore": {
       "port": 8080

@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "demo-gcplearning"
+    "default": "demo-gcplearning",
+    "prod": "gcp-learning-501715"
   }
 }

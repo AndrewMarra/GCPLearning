@@ -1,0 +1,10 @@
+{
+  // Same shared strict settings as the other services; source in src -> dist.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}
