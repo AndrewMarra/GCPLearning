@@ -1,0 +1,1 @@
+each script will take arguments for datafix and datarestore, and each script datafix will create a backup json file, and each datarestore will use that backup file.

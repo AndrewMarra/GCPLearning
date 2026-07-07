@@ -37,6 +37,9 @@ npm-debug.log*
 # The emulator can dump local data and debug logs; those are throwaway.
 .firebase/
 .emulator-data/
+
+# --- Datafix rollback snapshots (runtime data, regenerated per run — not source)
+**/datafixes/**/backups/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log

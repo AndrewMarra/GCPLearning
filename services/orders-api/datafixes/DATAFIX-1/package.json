@@ -1,0 +1,15 @@
+{
+  "name": "datafix-1",
+  "version": "1.0.0",
+  "description": "DATAFIX-1: rename product category 'electronics' -> 'consumer-electronics'",
+  "type": "module",
+  "scripts": {
+    "datafix:local": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 tsx datafix-1.ts --datafix",
+    "datarestore:local": "cross-env FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 tsx datafix-1.ts --datarestore",
+    "datafix:cloud": "cross-env GOOGLE_CLOUD_PROJECT=gcp-learning-501715 tsx datafix-1.ts --datafix",
+    "datarestore:cloud": "cross-env GOOGLE_CLOUD_PROJECT=gcp-learning-501715 tsx datafix-1.ts --datarestore"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
